@@ -1,0 +1,249 @@
+/* =========================================
+   TEMA HELLO KITTY - Consulta CEP
+   ========================================= */
+
+/* Importar fonte fofa */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap');
+
+/* Variáveis de cores Hello Kitty */
+:root {
+    --hk-pink: #FF69B4;
+    --hk-pink-light: #FFC0CB;
+    --hk-pink-dark: #FF1493;
+    --hk-white: #FFFFFF;
+    --hk-black: #333333;
+    --hk-cream: #FFF5F8;
+}
+
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 105, 180, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 192, 203, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 245, 248, 0.8) 0%, rgba(255, 192, 203, 0.3) 100%);
+    background-color: var(--hk-cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Decoração com laços Hello Kitty - canto superior esquerdo */
+body::before {
+    content: '🎀';
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 60px;
+    animation: float 3s ease-in-out infinite;
+    z-index: 1000;
+}
+
+/* Decoração com coração - canto superior direito */
+body::after {
+    content: '💖';
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    font-size: 50px;
+    animation: float 3s ease-in-out infinite 0.5s;
+    z-index: 1000;
+}
+
+/* Animação flutuante */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+/* Container principal */
+.container {
+    background: var(--hk-white);
+    border: 4px solid var(--hk-pink);
+    border-radius: 30px;
+    padding: 40px 50px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 
+        0 10px 40px rgba(255, 105, 180, 0.3),
+        0 0 0 8px rgba(255, 192, 203, 0.3),
+        inset 0 0 60px rgba(255, 192, 203, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoração de laço no container */
+.container::before {
+    content: '🎀';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    z-index: 10;
+}
+
+/* Título */
+h1 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--hk-pink-dark);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-shadow: 
+        2px 2px 0 var(--hk-pink-light),
+        4px 4px 0 rgba(255, 105, 180, 0.2);
+    position: relative;
+}
+
+/* Coração após o título */
+h1::after {
+    content: ' ❤️';
+    font-size: 24px;
+}
+
+/* Input de CEP */
+input[type="text"] {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-family: 'Quicksand', sans-serif;
+    border: 3px solid var(--hk-pink-light);
+    border-radius: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: var(--hk-cream);
+    color: var(--hk-black);
+    margin-bottom: 20px;
+}
+
+input[type="text"]:focus {
+    border-color: var(--hk-pink);
+    box-shadow: 
+        0 0 20px rgba(255, 105, 180, 0.3),
+        inset 0 0 10px rgba(255, 192, 203, 0.2);
+    transform: scale(1.02);
+}
+
+input[type="text"]::placeholder {
+    color: var(--hk-pink-light);
+    font-weight: 600;
+}
+
+/* Botão */
+button {
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-family: 'Fredoka One', cursive;
+    font-weight: bold;
+    color: var(--hk-white);
+    background: linear-gradient(135deg, var(--hk-pink) 0%, var(--hk-pink-dark) 100%);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 6px 20px rgba(255, 105, 180, 0.4),
+        0 3px 0 var(--hk-pink-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '🔍 ';
+    font-size: 18px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 10px 30px rgba(255, 105, 180, 0.5),
+        0 6px 0 var(--hk-pink-dark);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 2px 10px rgba(255, 105, 180, 0.4),
+        0 1px 0 var(--hk-pink-dark);
+}
+
+/* Resultado */
+#resultado {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.2) 0%, rgba(255, 105, 180, 0.1) 100%);
+    border-radius: 20px;
+    border: 2px dashed var(--hk-pink-light);
+    min-height: 60px;
+}
+
+#resultado p {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--hk-black);
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 12px;
+    background: var(--hk-white);
+    border-radius: 15px;
+    border-left: 4px solid var(--hk-pink);
+    transition: all 0.3s ease;
+}
+
+#resultado p:hover {
+    transform: translateX(5px);
+    border-left-color: var(--hk-pink-dark);
+}
+
+#resultado p strong {
+    color: var(--hk-pink-dark);
+}
+
+/* Mensagem de erro */
+#resultado p[style*="color: red"] {
+    color: #E91E63 !important;
+    background: #FFEBEE;
+    border-left-color: #E91E63;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    input[type="text"] {
+        font-size: 16px;
+        padding: 12px 16px;
+    }
+    
+    button {
+        font-size: 18px;
+        padding: 12px 20px;
+    }
+    
+    body::before,
+    body::after {
+        font-size: 35px;
+    }
+}
